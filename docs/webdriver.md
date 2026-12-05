@@ -1,6 +1,6 @@
 # Using Selenium WebDriver
 
-In this article I explain the basics of **Selenium WebDriver** — the component that lets Python control a real web browser.
+In this article I explain the basics of **Selenium WebDriver** - the component that lets Python control a real web browser.
 
 ## Required imports
 
@@ -14,7 +14,7 @@ from selenium.webdriver.common.by import By
 | Import | Purpose |
 |---|---|
 | `webdriver` | Starts and controls the browser (open pages, click, type, close) |
-| `By` | Tells Selenium *how* to find HTML elements — e.g. `By.ID`, `By.NAME`, `By.CLASS_NAME`, `By.XPATH` |
+| `By` | Tells Selenium *how* to find HTML elements - e.g. `By.ID`, `By.NAME`, `By.CLASS_NAME`, `By.XPATH` |
 
 ## Basic example
 
@@ -34,4 +34,4 @@ driver.quit()                        # close the browser
 ## Key points
 
 - Always finish with `driver.quit()` so the browser and driver process are closed.
-- Use `By` locators instead of hard-coded positions — they make scripts more reliable.
+- Use `By` locators instead of hard-coded positions - they make scripts more reliable.
