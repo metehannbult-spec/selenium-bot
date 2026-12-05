@@ -1,102 +1,57 @@
-# 🤖 Selenium Bot
+# Connecting Python to MySQL
 
-Bu proje, Selenium kütüphanesini öğrenme sürecimde geliştirdiğim otomasyon çalışmalarını ve notlarımı içermektedir.
+In this article I explain how to connect a Python application to a **MySQL** database using `mysql-connector-python`, and how I used it in a small school database project.
 
-## 🎯 Projenin Amacı
-
-Bu depo, Selenium ile web otomasyonu geliştirmeyi öğrenirken yaptığım çalışmaları düzenli bir şekilde belgelemek amacıyla oluşturulmuştur.
-
-Bu proje içerisinde;
-
-- Selenium kurulumu
-- Chrome WebDriver kullanımı
-- Chrome ayarlarının yapılandırılması
-- MySQL veritabanı bağlantısı
-- Okul otomasyonu örneği
-- Selenium ile web otomasyonu
-
-konularını uygulamalı olarak öğreniyorum.
-
----
-
-# 📂 Proje Yapısı
-
-```
-selenyum-bot/
-│
-├── README.md
-├── app.py
-├── app2.py
-├── dbmanager.py
-├── demo-schooldb.py
-├── mysql-connection
-│
-└── docs/
-    ├── chrome-ayarlari.md
-    ├── webdriver.md
-    ├── mysql-baglantisi.md
-    └── okul-otomasyonu.md
-```
-
----
-
-# 📚 Dokümantasyon
-
-Projede yer alan makaleler:
-
-| Makale | Açıklama |
-|---------|----------|
-| [Chrome Ayarlarını Yapılandırma](docs/chrome-ayarlari.md) | Chrome Options kullanımı |
-| [WebDriver Kullanımı](docs/webdriver.md) | Selenium WebDriver temelleri |
-| [MySQL Bağlantısı](docs/mysql-baglantisi.md) | Selenium ile veritabanı bağlantısı |
-| [Okul Otomasyonu](docs/okul-otomasyonu.md) | Örnek otomasyon projesi |
-
----
-
-# 💻 Kullanılan Teknolojiler
-
-- Python
-- Selenium
-- ChromeDriver
-- MySQL
-- Git
-- GitHub
-
----
-
-# 🚀 Nasıl Çalıştırılır?
-
-1. Depoyu klonlayın.
+## 1. Installation
 
 ```bash
-git clone https://github.com/metehannbulut-spec/selenyum-bot.git
+pip install mysql-connector-python
 ```
 
-2. Gerekli kütüphaneleri yükleyin.
+You also need a running MySQL server (for example via XAMPP, WampServer or MySQL Community Server).
 
-```bash
-pip install selenium
+## 2. Opening a connection
+
+```python
+import mysql.connector
+
+mydb = mysql.connector.connect(
+    host="localhost",
+    user="yourusername",
+    password="yourpassword",
+    database="yourdatabase"
+)
+print(mydb)
 ```
 
-3. ChromeDriver'ın bilgisayarınızda kurulu olduğundan emin olun.
+If the connection succeeds, the connection object is printed to the console.
 
-4. Python dosyalarını çalıştırın.
+## 3. Running a query – listing databases
 
----
+```python
+mycursor = mydb.cursor()
+mycursor.execute("SHOW DATABASES")
 
-# 📈 Öğrenme Süreci
+for db in mycursor:
+    print(db)
+```
 
-Bu depo, Selenium öğrenme sürecimde geliştirdiğim uygulamaları ve tuttuğum teknik notları içermektedir.
+A **cursor** sends SQL commands to the server and lets you iterate over the results.
 
-Her yeni konu öğrendiğimde ilgili kodları ve açıklamalarını bu depoya eklemeye devam edeceğim.
+## 4. Organizing the code – the `DBManager` class
 
----
+In `dbmanager.py` I wrapped the database logic in a class for a school database (`schooldb`):
 
-# 👨‍💻 Geliştirici
+| Method | Purpose |
+|---|---|
+| `__init__()` | Opens the connection and creates a cursor, with error handling |
+| `ogrenci_listesi()` | Lists all students (`SELECT * FROM student`) |
+| `ogrenci_ekle(ad, soyad)` | Adds a student with a **parameterized** `INSERT` query |
+| `baglantiyi_kapat()` | Closes the cursor and the connection |
 
-**Metehan Bulut**
+## Best practices
 
-Yazılım Mühendisliği Öğrencisi
-
-GitHub:
-https://github.com/metehannbulut-spec
+- Use **parameterized queries** (`%s` placeholders) instead of string concatenation to prevent SQL injection.
+- Call `commit()` after `INSERT`, `UPDATE` or `DELETE` so changes are saved.
+- Wrap database calls in `try / except mysql.connector.Error`.
+- Never commit real passwords to GitHub — use environment variables instead.
