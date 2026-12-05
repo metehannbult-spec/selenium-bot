@@ -26,7 +26,7 @@ print(mydb)
 
 If the connection succeeds, the connection object is printed to the console.
 
-## 3. Running a query – listing databases
+## 3. Running a query: listing databases
 
 ```python
 mycursor = mydb.cursor()
@@ -38,7 +38,7 @@ for db in mycursor:
 
 A **cursor** sends SQL commands to the server and lets you iterate over the results.
 
-## 4. Organizing the code – the `DBManager` class
+## 4. Organizing the code: the `DBManager` class
 
 In `dbmanager.py` I wrapped the database logic in a class for a school database (`schooldb`):
 
@@ -54,4 +54,4 @@ In `dbmanager.py` I wrapped the database logic in a class for a school database 
 - Use **parameterized queries** (`%s` placeholders) instead of string concatenation to prevent SQL injection.
 - Call `commit()` after `INSERT`, `UPDATE` or `DELETE` so changes are saved.
 - Wrap database calls in `try / except mysql.connector.Error`.
-- Never commit real passwords to GitHub — use environment variables instead.
+- Never commit real passwords to GitHub - use environment variables instead.
