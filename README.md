@@ -1,8 +1,8 @@
-# 🤖 Selenium Bot
+# Selenium Bot
 
 This repository collects the code and technical articles I write while learning **Selenium** web automation and connecting Python applications to a **MySQL** database.
 
-## 🎯 Goals
+## Goals
 
 - Configure the Chrome browser for automation
 - Use Selenium WebDriver
@@ -11,7 +11,7 @@ This repository collects the code and technical articles I write while learning 
 
 ---
 
-## 📚 Articles
+## Articles
 
 | Article | Topic |
 |---|---|
@@ -21,7 +21,7 @@ This repository collects the code and technical articles I write while learning 
 
 ---
 
-## 📂 Project files
+## Project files
 
 | File | Description |
 |---|---|
@@ -33,11 +33,11 @@ This repository collects the code and technical articles I write while learning 
 
 ---
 
-## 💻 Tech stack
+## Tech stack
 
-Python · Selenium · ChromeDriver · MySQL · Git · GitHub
+Python, Selenium, ChromeDriver, MySQL, Git, GitHub
 
-## 🚀 Getting started
+## Getting started
 
 ```bash
 git clone https://github.com/metehannbult-spec/selenium-bot.git
@@ -47,10 +47,10 @@ pip install selenium mysql-connector-python
 
 Make sure Google Chrome is installed, then update the database credentials in `dbmanager.py` before running the scripts.
 
-## 📈 Learning log
+## Learning log
 
 This repository is updated continuously. Each time I learn a new topic, I add the code together with an article that explains it.
 
 ---
 
-**Metehan Bulut** — Software Engineering Student · [GitHub](https://github.com/metehannbult-spec) · [LinkedIn](https://www.linkedin.com/in/metehanbulutdev)
+**Metehan Bulut** - Software Engineering Student, [GitHub](https://github.com/metehannbult-spec), [LinkedIn](https://www.linkedin.com/in/metehanbulutdev)
