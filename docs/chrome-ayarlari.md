@@ -25,7 +25,7 @@ driver.quit()
 | `time.sleep(5)` | Waits 5 seconds so you can see the result |
 | `driver.quit()` | Closes the browser and ends the session |
 
-> Since Selenium 4.6, **Selenium Manager** downloads the matching ChromeDriver automatically — you only need Chrome installed.
+> Since Selenium 4.6, **Selenium Manager** downloads the matching ChromeDriver automatically - you only need Chrome installed.
 
 ## 2. Customizing Chrome with options
 
@@ -43,9 +43,9 @@ driver = webdriver.Chrome(options=options)
 
 Useful arguments:
 
-- `--start-maximized` – start with a maximized window
-- `--incognito` – use a private browsing session
-- `--headless=new` – run in the background, ideal for servers and automated tests
+- `--start-maximized`: start with a maximized window
+- `--incognito`: use a private browsing session
+- `--headless=new`: run in the background, ideal for servers and automated tests
 
 ## Summary
 
