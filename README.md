@@ -1,53 +1,56 @@
-#  Selenium Bot
+# 🤖 Selenium Bot
 
-Bu depo, Selenium öğrenme sürecimde geliştirdiğim uygulamaları ve hazırladığım teknik dokümantasyonları içermektedir.
+This repository collects the code and technical articles I write while learning **Selenium** web automation and connecting Python applications to a **MySQL** database.
 
-##  Projenin Amacı
+## 🎯 Goals
 
-Bu projede Selenium kullanarak;
-
-- Chrome tarayıcısını yapılandırma
-- WebDriver kullanımı
-- Veritabanı bağlantısı
-- Web otomasyonu geliştirme
-
-konularını öğreniyor ve uyguluyorum.
+- Configure the Chrome browser for automation
+- Use Selenium WebDriver
+- Connect Python to a MySQL database
+- Build web automation and small database-backed tools
 
 ---
 
-#  Dokümantasyon
+## 📚 Articles
 
-## Chrome Ayarlarını Yapılandırma
- [Makaleyi Oku](docs/chrome-ayarlari.md)
-
-## WebDriver Kullanımı
- [Makaleyi Oku](docs/webdriver.md)
-
-## MySQL Bağlantısı
- [Makaleyi Oku](docs/mysql-baglantisi.md)
+| Article | Topic |
+|---|---|
+| [Configuring Chrome](docs/chrome-ayarlari.md) | Launching and configuring Chrome with Selenium |
+| [Using WebDriver](docs/webdriver.md) | Selenium WebDriver basics |
+| [Connecting to MySQL](docs/mysql-baglantisi.md) | Connecting Python to a MySQL database |
 
 ---
 
-#  Proje Dosyaları
+## 📂 Project files
 
-- app.py
-- app2.py
-- dbmanager.py
-- demo-schooldb.py
-
----
-
-#  Kullanılan Teknolojiler
-
-- Python
-- Selenium
-- ChromeDriver
-- MySQL
-- Git
-- GitHub
+| File | Description |
+|---|---|
+| `app.py` | Minimal MySQL connection example |
+| `demo-schooldb.py` | Connects to MySQL and lists all databases |
+| `dbmanager.py` | `DBManager` class for a school database: list and add students, close the connection |
+| `app2.py` | Console menu for a school management app (work in progress) |
+| `README2.md` | Step-by-step Python & MySQL connection tutorial |
 
 ---
 
-# Not
+## 💻 Tech stack
 
-Bu depo öğrenme sürecimde sürekli güncellenmektedir. Yeni konular öğrendikçe hem kodları hem de açıklayıcı makaleleri eklemeye devam edeceğim.
+Python · Selenium · ChromeDriver · MySQL · Git · GitHub
+
+## 🚀 Getting started
+
+```bash
+git clone https://github.com/metehannbult-spec/selenium-bot.git
+cd selenium-bot
+pip install selenium mysql-connector-python
+```
+
+Make sure Google Chrome is installed, then update the database credentials in `dbmanager.py` before running the scripts.
+
+## 📈 Learning log
+
+This repository is updated continuously. Each time I learn a new topic, I add the code together with an article that explains it.
+
+---
+
+**Metehan Bulut** — Software Engineering Student · [GitHub](https://github.com/metehannbult-spec) · [LinkedIn](https://www.linkedin.com/in/metehanbulutdev)
