@@ -1,8 +1,8 @@
-# Python & MySQL – Database Connection Tutorial
+# Python & MySQL: Database Connection Tutorial
 
 A simple, beginner-friendly Python script that connects to a local MySQL server and lists all available databases.
 
-## 🛠️ Prerequisites
+## Prerequisites
 
 Make sure the following are installed on your machine:
 
@@ -14,7 +14,7 @@ Make sure the following are installed on your machine:
 pip install mysql-connector-python
 ```
 
-## ▶️ The script
+## The script
 
 ```python
 import mysql.connector
@@ -33,7 +33,7 @@ for db in mycursor:
     print(db)
 ```
 
-## 🚀 Run
+## Run
 
 1. Start your MySQL server.
 2. Replace `your_password` with your own MySQL password.
@@ -45,10 +45,10 @@ python demo-schooldb.py
 
 You should see every database on the server printed in the console.
 
-## ❓ Troubleshooting
+## Troubleshooting
 
 | Error | Possible cause |
 |---|---|
 | `Access denied for user` | Wrong username or password |
-| `Unknown database` | The database name does not exist yet — create it first |
+| `Unknown database` | The database name does not exist yet - create it first |
 | `Can't connect to MySQL server` | The MySQL server is not running |
